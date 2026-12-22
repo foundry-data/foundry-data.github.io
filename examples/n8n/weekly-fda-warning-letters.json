@@ -1,0 +1,144 @@
+{
+  "name": "Weekly FDA Warning Letters Monitor (Foundry Data)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly FDA warning letters monitor\nRuns the [FDA Warning Letters Scraper & Monitor](https://apify.com/foundry-data/fda-warning-letters-scraper) every Wednesday at 9:00, after FDA's usual Tuesday posting. With monitorMode set to true, later runs return only newly posted letters (new_letter) and letters whose closeout or response status changed (closeout_added, response_added). includeFullText is off to keep CSV rows compact; set it to true if you need the full letter text.\n\n**Setup**\n1. Install the official **Apify** node (@apify/n8n-nodes-apify). On n8n Cloud it is available from the nodes panel; on self-hosted n8n install it under Settings > Community Nodes.\n2. Open the Apify node and add your Apify credential (API token from Apify Console > Settings > API & Integrations).\n3. Adjust the Actor input JSON and the Maximum Cost per Run if needed.\n4. The last node writes a CSV to the n8n server's /data folder. Replace it with Google Sheets, Slack, email, or a database node if you prefer.\n5. Activate the workflow.",
+        "height": 460,
+        "width": 440,
+        "color": 4
+      },
+      "id": "d307f6a3-3e24-5035-bd15-aa5a10aab3d6",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                3
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "3dc49037-ce69-5f80-b56a-c8394afd9b06",
+      "name": "Weekly Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "Actors",
+        "operation": "Run actor and get dataset",
+        "actorSource": "store",
+        "actorId": {
+          "__rl": true,
+          "value": "foundry-data~fda-warning-letters-scraper",
+          "mode": "id",
+          "cachedResultName": "FDA Warning Letters Scraper & Monitor",
+          "cachedResultUrl": "https://apify.com/foundry-data/fda-warning-letters-scraper"
+        },
+        "actorInputMode": "json",
+        "customBody": "{\n  \"monitorMode\": true,\n  \"monitorStateName\": \"fda-warning-letters-monitor\",\n  \"maxLetters\": 100,\n  \"includeLetterDetails\": true,\n  \"includeFullText\": false,\n  \"openOnly\": false\n}",
+        "memory": 1024,
+        "maxTotalChargeUsd": 2
+      },
+      "id": "3af86a77-486f-5bfc-8110-93e2f49ffefd",
+      "name": "Run FDA Warning Letters Scraper & Monitor",
+      "type": "n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      },
+      "id": "21240d3f-b465-5fac-91f1-9c8b9be04b3a",
+      "name": "Convert to CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/fda-warning-letters-{{ $now.toFormat('yyyy-MM-dd') }}.csv",
+        "options": {}
+      },
+      "id": "d13faf90-fb95-5680-8786-c095a878b315",
+      "name": "Save CSV File",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run FDA Warning Letters Scraper & Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run FDA Warning Letters Scraper & Monitor": {
+      "main": [
+        [
+          {
+            "node": "Convert to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to CSV": {
+      "main": [
+        [
+          {
+            "node": "Save CSV File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

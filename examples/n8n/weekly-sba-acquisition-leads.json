@@ -1,0 +1,144 @@
+{
+  "name": "Weekly SBA Acquisition Leads (Foundry Data)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly SBA acquisition leads\nRuns the [SBA 7(a) & 504 Loan Leads Scraper](https://apify.com/foundry-data/sba-loan-leads) every Wednesday at 9:00. With monitorMode set to true, the first run returns a baseline and later runs return only SBA Change-of-Ownership loans that are new since the previous run. SBA updates its FOIA files quarterly.\n\n**Setup**\n1. Install the official **Apify** node (@apify/n8n-nodes-apify). On n8n Cloud it is available from the nodes panel; on self-hosted n8n install it under Settings > Community Nodes.\n2. Open the Apify node and add your Apify credential (API token from Apify Console > Settings > API & Integrations).\n3. Adjust the Actor input JSON and the Maximum Cost per Run if needed.\n4. The last node writes a CSV to the n8n server's /data folder. Replace it with Google Sheets, Slack, email, or a database node if you prefer.\n5. Activate the workflow.",
+        "height": 460,
+        "width": 440,
+        "color": 4
+      },
+      "id": "483ecd9b-a493-5a39-9d5b-53a915c68b39",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                3
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "6af520af-0b98-5588-bf46-4199d57cead0",
+      "name": "Weekly Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "Actors",
+        "operation": "Run actor and get dataset",
+        "actorSource": "store",
+        "actorId": {
+          "__rl": true,
+          "value": "foundry-data~sba-loan-leads",
+          "mode": "id",
+          "cachedResultName": "SBA 7(a) & 504 Loan Leads Scraper",
+          "cachedResultUrl": "https://apify.com/foundry-data/sba-loan-leads"
+        },
+        "actorInputMode": "json",
+        "customBody": "{\n  \"program\": \"both\",\n  \"changeOfOwnershipOnly\": true,\n  \"states\": [],\n  \"naicsPrefixes\": [],\n  \"sortByNewest\": true,\n  \"monitorMode\": true,\n  \"monitorStateName\": \"sba-loan-leads-monitor\",\n  \"maxRecords\": 500\n}",
+        "memory": 1024,
+        "maxTotalChargeUsd": 5
+      },
+      "id": "d13bcf11-7769-58b1-a6ee-250bb6196b70",
+      "name": "Run SBA 7(a) & 504 Loan Leads Scraper",
+      "type": "n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      },
+      "id": "930ef24e-fa32-55f1-b467-2362194389e2",
+      "name": "Convert to CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/sba-acquisition-leads-{{ $now.toFormat('yyyy-MM-dd') }}.csv",
+        "options": {}
+      },
+      "id": "583aeec1-dde7-5b65-ad92-86002fd4a666",
+      "name": "Save CSV File",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run SBA 7(a) & 504 Loan Leads Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run SBA 7(a) & 504 Loan Leads Scraper": {
+      "main": [
+        [
+          {
+            "node": "Convert to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to CSV": {
+      "main": [
+        [
+          {
+            "node": "Save CSV File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

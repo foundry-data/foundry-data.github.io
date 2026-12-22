@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify-foundry-data": {
+      "url": "https://mcp.apify.com?tools=foundry-data/sunbelt-network-scraper,foundry-data/sba-loan-leads,foundry-data/fda-warning-letters-scraper,get-dataset-items",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundry Data | B2B, M&amp;A &amp; Public-Data Scrapers on Apify</title>
+  <meta name="description" content="Foundry Data builds Apify scrapers and monitors for businesses for sale, SBA 7(a) &amp; 504 acquisition loans, and FDA warning letters. Clean JSON/CSV, pay-per-event pricing, weekly monitor modes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://foundry-data.github.io/">
+  <link rel="icon" type="image/png" href="assets/sunbelt-icon.png">
+  <meta name="theme-color" content="#061428">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Foundry Data">
+  <meta property="og:title" content="Foundry Data | B2B, M&amp;A &amp; Public-Data Scrapers on Apify">
+  <meta property="og:description" content="Foundry Data builds Apify scrapers and monitors for businesses for sale, SBA 7(a) &amp; 504 acquisition loans, and FDA warning letters. Clean JSON/CSV, pay-per-event pricing, weekly monitor modes.">
+  <meta property="og:url" content="https://foundry-data.github.io/">
+  <meta property="og:image" content="https://foundry-data.github.io/assets/sba-icon.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Foundry Data | B2B, M&amp;A &amp; Public-Data Scrapers on Apify">
+  <meta name="twitter:description" content="Foundry Data builds Apify scrapers and monitors for businesses for sale, SBA 7(a) &amp; 504 acquisition loans, and FDA warning letters. Clean JSON/CSV, pay-per-event pricing, weekly monitor modes.">
+  <meta name="twitter:image" content="https://foundry-data.github.io/assets/sba-icon.png">
+
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://foundry-data.github.io/#website",
+      "name": "Foundry Data",
+      "url": "https://foundry-data.github.io/",
+      "description": "B2B, M&A, and public-data scrapers and monitors by Foundry Data on the Apify Store.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://apify.com/foundry-data/sunbelt-network-scraper#app",
+      "name": "Sunbelt Network Businesses for Sale Scraper",
+      "url": "https://apify.com/foundry-data/sunbelt-network-scraper",
+      "description": "Businesses for sale from Sunbelt Network with asking price, revenue, cash flow, industry, location, and decoded broker contacts, for M&A and business acquisition sourcing.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Apify Cloud",
+      "image": "https://foundry-data.github.io/assets/sunbelt-icon.png",
+      "keywords": "businesses for sale, Sunbelt Network, M&A, business acquisition, business broker",
+      "author": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0.003",
+        "priceCurrency": "USD",
+        "description": "Pay per event, per record returned",
+        "url": "https://apify.com/foundry-data/sunbelt-network-scraper"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://apify.com/foundry-data/sba-loan-leads#app",
+      "name": "SBA 7(a) & 504 Loan Leads Scraper",
+      "url": "https://apify.com/foundry-data/sba-loan-leads",
+      "description": "SBA 7(a) and 504 loan records from official SBA FOIA data, including Change-of-Ownership business acquisition leads, with monitor mode for new loans.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Apify Cloud",
+      "image": "https://foundry-data.github.io/assets/sba-icon.png",
+      "keywords": "SBA loans, SBA 7(a), SBA 504, change of ownership, business acquisition leads",
+      "author": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0.004",
+        "priceCurrency": "USD",
+        "description": "Pay per event, per record returned",
+        "url": "https://apify.com/foundry-data/sba-loan-leads"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://apify.com/foundry-data/fda-warning-letters-scraper#app",
+      "name": "FDA Warning Letters Scraper & Monitor",
+      "url": "https://apify.com/foundry-data/fda-warning-letters-scraper",
+      "description": "Official FDA warning letters with issuing office, recipient contacts, closeout status, 21 CFR citations, and full letter text, with monitor mode for new letters and status changes.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Apify Cloud",
+      "image": "https://foundry-data.github.io/assets/fda-icon.png",
+      "keywords": "FDA warning letters, FDA enforcement, compliance monitoring, 21 CFR, regulatory data",
+      "author": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0.008",
+        "priceCurrency": "USD",
+        "description": "Pay per event, per record returned",
+        "url": "https://apify.com/foundry-data/fda-warning-letters-scraper"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Sunbelt Network businesses for sale (sample)",
+      "description": "Five real Sunbelt Network business-for-sale listings from Texas with financials and broker contacts.",
+      "url": "https://foundry-data.github.io/#samples",
+      "creator": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      },
+      "isAccessibleForFree": true,
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://foundry-data.github.io/samples/sunbelt-sample.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://foundry-data.github.io/samples/sunbelt-sample.csv"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "SBA 7(a) Change-of-Ownership loan leads (sample)",
+      "description": "Five real SBA 7(a) Change-of-Ownership loan records from Texas with acquisition-lead tags and deal-size tiers.",
+      "url": "https://foundry-data.github.io/#samples",
+      "creator": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      },
+      "isAccessibleForFree": true,
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://foundry-data.github.io/samples/sba-sample.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://foundry-data.github.io/samples/sba-sample.csv"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "FDA warning letters (sample)",
+      "description": "Five real FDA warning letters with issuing office, 21 CFR citations, violation categories, and full letter text.",
+      "url": "https://foundry-data.github.io/#samples",
+      "creator": {
+        "@type": "Organization",
+        "name": "Foundry Data",
+        "url": "https://apify.com/foundry-data"
+      },
+      "isAccessibleForFree": true,
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://foundry-data.github.io/samples/fda-sample.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://foundry-data.github.io/samples/fda-sample.csv"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">F</span> Foundry Data</a>
+      <nav aria-label="Primary">
+        <a href="#actors">Actors</a>
+        <a href="#samples">Samples</a>
+        <a href="#monitoring">Monitoring</a>
+        <a href="#developers">Developers</a>
+        <a href="https://github.com/foundry-data/foundry-data.github.io">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Data Actors on the Apify Store</div>
+        <h1>Clean B2B, M&amp;A, and public-data feeds <span>you can schedule</span></h1>
+        <p class="lead">Foundry Data builds focused scrapers and monitors for business acquisition, lending, and regulatory compliance teams. Normalized JSON and CSV, no proxies to manage, and pay-per-event pricing so you only pay for the records you receive.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#actors">Browse the Actors</a>
+          <a class="btn btn-secondary" href="https://apify.com/foundry-data">View on Apify Store</a>
+          <a class="btn btn-secondary" href="#samples">Download sample data</a>
+        </div>
+        <ul class="pills">
+          <li>Pay per event</li>
+          <li>10% / 20% / 30% discounts on paid Apify plans</li>
+          <li>Built-in monitor modes</li>
+          <li>Python, Node.js, n8n, and MCP ready</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="actors">
+      <div class="wrap">
+        <h2>Actors</h2>
+        <p class="section-sub">Three live Actors for deal sourcing, acquisition lending, and FDA compliance monitoring.</p>
+        <div class="grid">
+          <article class="card">
+            <img class="icon" src="assets/sunbelt-icon.png" width="72" height="72" alt="Sunbelt Network Businesses for Sale Scraper icon">
+            <div class="meta"><span class="tag">Businesses for sale</span><span class="tag">M&amp;A</span></div>
+            <h3>Sunbelt Network Businesses for Sale Scraper</h3>
+            <p>Extract businesses for sale from Sunbelt Network, one of the largest business brokerage networks in North America.</p>
+            <ul>
+              <li>Asking price, gross revenue, cash flow / SDE, and down payment</li>
+              <li>Industry, location, year established, employees, real estate, reason for sale</li>
+              <li>Detail enrichment with decoded broker office, name, phone, and email</li>
+              <li>Filter by state, industry, asking price, and cash flow</li>
+            </ul>
+            <div class="price">From $0.003 per listing + $0.003 per detail enrichment<small>Pay per event</small></div>
+            <a class="btn btn-primary" href="https://apify.com/foundry-data/sunbelt-network-scraper">Open on Apify Store</a>
+            <div class="samples"><a href="samples/sunbelt-sample.csv">Sample CSV</a><a href="samples/sunbelt-sample.json">Sample JSON</a></div>
+          </article>
+
+          <article class="card">
+            <img class="icon" src="assets/sba-icon.png" width="72" height="72" alt="SBA 7(a) and 504 Loan Leads Scraper icon">
+            <div class="meta"><span class="tag">SBA loans</span><span class="tag">Acquisition leads</span></div>
+            <h3>SBA 7(a) &amp; 504 Loan Leads Scraper</h3>
+            <p>Turn the official SBA FOIA loan dataset into business acquisition and lending leads.</p>
+            <ul>
+              <li>Both 7(a) and 504 programs in one Actor</li>
+              <li>Change-of-Ownership acquisition-lead tagging</li>
+              <li>Derived deal-size tier and SBA guarantee ratio</li>
+              <li>Monitor mode returns only loans that are new since the last run</li>
+            </ul>
+            <div class="price">$0.004 per loan record<small>Pay per event</small></div>
+            <a class="btn btn-primary" href="https://apify.com/foundry-data/sba-loan-leads">Open on Apify Store</a>
+            <div class="samples"><a href="samples/sba-sample.csv">Sample CSV</a><a href="samples/sba-sample.json">Sample JSON</a></div>
+          </article>
+
+          <article class="card">
+            <img class="icon" src="assets/fda-icon.png" width="72" height="72" alt="FDA Warning Letters Scraper and Monitor icon">
+            <div class="meta"><span class="tag">FDA compliance</span><span class="tag">Enforcement</span></div>
+            <h3>FDA Warning Letters Scraper &amp; Monitor</h3>
+            <p>Track official FDA warning letters across pharma, devices, biologics, food, supplements, cosmetics, and tobacco.</p>
+            <ul>
+              <li>Cited 21 CFR sections and violation categories extracted from each letter</li>
+              <li>Recipient executive name, title, and address, plus MARCS-CMS ID</li>
+              <li>Response and closeout status, with full letter text</li>
+              <li>Monitor mode for newly posted letters and closeout or response changes</li>
+            </ul>
+            <div class="price">$0.008 per warning letter<small>Pay per event</small></div>
+            <a class="btn btn-primary" href="https://apify.com/foundry-data/fda-warning-letters-scraper">Open on Apify Store</a>
+            <div class="samples"><a href="samples/fda-sample.csv">Sample CSV</a><a href="samples/fda-sample.json">Sample JSON</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples" class="alt">
+      <div class="wrap">
+        <h2>Sample data</h2>
+        <p class="section-sub">Real output from the current Actor builds, five rows per dataset.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dataset</th><th>Notable fields</th><th>Download</th></tr></thead>
+            <tbody>
+              <tr><td>Sunbelt businesses for sale (Texas)</td><td><code>askingPrice</code>, <code>grossRevenue</code>, <code>cashFlow</code>, <code>brokerName</code>, <code>brokerEmail</code></td><td><a href="samples/sunbelt-sample.csv">CSV</a> &middot; <a href="samples/sunbelt-sample.json">JSON</a></td></tr>
+              <tr><td>SBA 7(a) Change-of-Ownership loans (Texas)</td><td><code>isAcquisitionLead</code>, <code>sbaGuaranteeRatio</code>, <code>dealSizeTier</code>, <code>lenderName</code></td><td><a href="samples/sba-sample.csv">CSV</a> &middot; <a href="samples/sba-sample.json">JSON</a></td></tr>
+              <tr><td>FDA warning letters</td><td><code>citedCfrSections</code>, <code>violationCategories</code>, <code>recipientName</code>, <code>marcsCmsId</code>, <code>fullText</code></td><td><a href="samples/fda-sample.csv">CSV</a> &middot; <a href="samples/fda-sample.json">JSON</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="monitoring">
+      <div class="wrap two">
+        <div>
+          <h2>Weekly monitoring with Apify Schedules</h2>
+          <p class="section-sub">The SBA and FDA Actors include <code>monitorMode</code>. Each scheduled run returns only new records, and for FDA, letters whose closeout or response status changed.</p>
+          <ol class="steps">
+            <li>Open the Actor in Apify Console and choose your filters.</li>
+            <li>Turn on <strong>Monitor Mode</strong> and save the input as a task.</li>
+            <li>Create a weekly <strong>Schedule</strong> and attach the task.</li>
+            <li>Send results to Google Sheets, Slack, email, webhooks, n8n, Make, or Zapier.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="code">
+            <div class="bar"><span>FDA weekly monitor input</span><button class="copy" type="button" data-copy="monitor-input">Copy</button></div>
+            <pre id="monitor-input"><code>{
+  "monitorMode": true,
+  "monitorStateName": "fda-warning-letters-monitor",
+  "maxLetters": 100,
+  "includeLetterDetails": true,
+  "includeFullText": true
+}</code></pre>
+          </div>
+          <p style="margin-top:18px"><a href="https://github.com/foundry-data/foundry-data.github.io/tree/main/examples/n8n">n8n weekly workflow templates &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="developers" class="alt">
+      <div class="wrap">
+        <h2>For developers and AI agents</h2>
+        <p class="section-sub">Run any Actor from Python, Node.js, the REST API, n8n, or an MCP client such as Claude or Cursor.</p>
+        <div class="two">
+          <div class="code">
+            <div class="bar"><span>Python (apify-client)</span><button class="copy" type="button" data-copy="py-snippet">Copy</button></div>
+            <pre id="py-snippet"><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+
+run = client.actor(&quot;foundry-data/fda-warning-letters-scraper&quot;).call(
+    run_input={
+        &quot;monitorMode&quot;: True,
+        &quot;monitorStateName&quot;: &quot;fda-warning-letters-monitor&quot;,
+        &quot;maxLetters&quot;: 100,
+    }
+)
+
+items = client.dataset(run.default_dataset_id).list_items().items
+for letter in items:
+    print(letter[&quot;changeType&quot;], letter[&quot;companyName&quot;], letter[&quot;citedCfrSections&quot;])</code></pre>
+          </div>
+          <div class="code">
+            <div class="bar"><span>MCP config (Claude Desktop / Cursor)</span><button class="copy" type="button" data-copy="mcp-snippet">Copy</button></div>
+            <pre id="mcp-snippet"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-foundry-data&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=foundry-data/sunbelt-network-scraper,foundry-data/sba-loan-leads,foundry-data/fda-warning-letters-scraper,get-dataset-items&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-secondary" href="https://github.com/foundry-data/foundry-data.github.io/tree/main/examples/python">Python examples</a>
+          <a class="btn btn-secondary" href="https://github.com/foundry-data/foundry-data.github.io/tree/main/examples/node">Node.js examples</a>
+          <a class="btn btn-secondary" href="https://github.com/foundry-data/foundry-data.github.io/tree/main/examples/n8n">n8n templates</a>
+          <a class="btn btn-secondary" href="https://github.com/foundry-data/foundry-data.github.io/tree/main/examples/mcp">MCP setup guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap cols">
+      <div>&copy; 2026 Foundry Data &middot; <a href="https://apify.com/foundry-data">Apify Store</a> &middot; <a href="https://github.com/foundry-data/foundry-data.github.io">GitHub</a></div>
+      <div>Independent publisher. Not affiliated with Sunbelt Network, the U.S. SBA, or the U.S. FDA.</div>
+    </div>
+  </footer>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

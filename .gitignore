@@ -1,0 +1,20 @@
+# Dependencies and local output
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Example run outputs
+examples/**/sunbelt-listings.*
+examples/**/sba-new-loans-*
+examples/**/fda-warning-letters-*
+
+# Secrets: never commit API tokens or env files
+.env
+.env.*
+*.token
+
+# OS files
+.DS_Store
+Thumbs.db
